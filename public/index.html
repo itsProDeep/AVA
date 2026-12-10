@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Ava · AI Mock Interview Coach</title>
+		<meta name="description" content="Practice DSA, system design, LLD and behavioral interviews with an AI interviewer that remembers your weak spots." />
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<aside class="sidebar">
+			<header class="brand">
+				<div class="logo">A</div>
+				<div>
+					<h1>Ava</h1>
+					<p>AI mock interview coach</p>
+				</div>
+			</header>
+
+			<section class="panel">
+				<label for="name">Your name</label>
+				<input id="name" maxlength="40" placeholder="Optional" autocomplete="name" />
+			</section>
+
+			<section class="panel">
+				<label for="topic">Interview type</label>
+				<select id="topic">
+					<option value="dsa">Data Structures &amp; Algorithms</option>
+					<option value="system-design">System Design (HLD)</option>
+					<option value="lld">Low-Level Design (OOD)</option>
+					<option value="behavioral">Behavioral</option>
+				</select>
+				<label for="difficulty">Level</label>
+				<select id="difficulty">
+					<option value="junior">SDE-1</option>
+					<option value="mid" selected>SDE-2</option>
+					<option value="senior">Senior / SDE-3</option>
+				</select>
+				<button id="start" class="primary">Start interview</button>
+			</section>
+
+			<section class="panel">
+				<h2>Weak spots <span class="hint">remembered across sessions</span></h2>
+				<ul id="weak-spots" class="chips"><li class="empty">None yet. Finish an interview to build your profile.</li></ul>
+			</section>
+
+			<section class="panel grow">
+				<h2>Past interviews</h2>
+				<ul id="sessions" class="sessions"><li class="empty">No interviews yet.</li></ul>
+			</section>
+
+			<footer class="sidebar-footer">
+				<span id="conn" class="conn">Connecting…</span>
+				<button id="forget" class="link">Forget me</button>
+			</footer>
+		</aside>
+
+		<main class="chat">
+			<div id="status-bar" class="status-bar hidden"></div>
+			<div id="messages" class="messages">
+				<div class="welcome" id="welcome">
+					<h2>Practice like it's the real thing.</h2>
+					<p>Pick an interview type and level, then hit <b>Start interview</b>. Ava asks one question at a time, pushes on your answers, and never gives the solution away.</p>
+					<p>When you're done, press <b>End &amp; get scorecard</b>. A Cloudflare Workflow grades the transcript with Llama 3.3, and Ava remembers your weak spots to target them next time.</p>
+					<p class="muted">You can type, or use the 🎤 button to answer by voice.</p>
+				</div>
+			</div>
+			<form id="composer" class="composer">
+				<button type="button" id="mic" class="icon" title="Answer by voice" hidden>🎤</button>
+				<textarea id="input" rows="1" placeholder="Start an interview to begin…" disabled></textarea>
+				<button type="submit" id="send" class="primary" disabled>Send</button>
+				<button type="button" id="end" class="secondary" disabled>End &amp; get scorecard</button>
+			</form>
+		</main>
+
+		<dialog id="scorecard-dialog">
+			<div id="scorecard"></div>
+			<form method="dialog"><button class="primary">Close</button></form>
+		</dialog>
+
+		<script src="/app.js" type="module"></script>
+	</body>
+</html>
