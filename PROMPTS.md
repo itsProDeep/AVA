@@ -30,7 +30,32 @@ This project was built with AI assistance (Claude, via Claude Code), as the assi
 4. Wrote the Worker, the `InterviewCoach` Durable Object, the `ScorecardWorkflow`, the prompts, the UI and tests, then typechecked and built the bundle.
 5. Wrote this file and the README, committed, and pushed to the Artifacts repo as the dashboard prompt describes.
 
-*(Later prompts in the conversation are appended below.)*
+### Prompt 2: debugging local development
+
+After running `cf dev` and starting an interview, I pasted the error from the terminal:
+
+> Seeing this error:
+> coach error Error: Binding AI needs to be run remotely
+>     at async #generateFetch (cloudflare-internal:ai-api:92:16)
+>     at async Ai.run (cloudflare-internal:ai-api:182:23)
+>     at streamChat (src/llm.ts:25:18)
+>     at InterviewCoach.reply (src/coach.ts:191:21)
+>     at InterviewCoach.startSession (src/coach.ts:155:3)
+>     ...
+
+Result: Workers AI has no local simulation, so the `AI` binding was marked `bindings.ai({ dev: { remote: true } })` in `cloudflare.config.ts`. After restarting `cf dev`, local interviews worked against the real Llama 3.3.
+
+### Prompt 3: deploying
+
+> okay now I need to deploy this on cloudflare and use it online
+
+Result: deployed with `cf deploy` to `https://rapid-king-26bf.pradeepkumarsingh564.workers.dev`, then smoke-tested end to end over a WebSocket (start interview, answer, follow-up, end, Workflow scorecard), and added the live link to the README.
+
+### Prompt 4: understanding the code
+
+> Great, seems to be working fine, now I need to understand the code, architecture and workflow of the repo inside out, can you create a doc for me, add diagrams if needed
+
+Result: a walkthrough document with architecture, chat-turn and grading sequence diagrams, the session state machine, a file-by-file tour, the WebSocket protocol, and the design trade-offs.
 
 ## 2. Prompts the app sends to Llama 3.3
 
