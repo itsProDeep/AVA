@@ -12,7 +12,8 @@ export default defineConfig({
 		entrypoint,
 		env: {
 			// Workers AI: Llama 3.3 runs through this binding, no API key needed.
-			AI: bindings.ai(),
+			// Workers AI has no local simulation, so `cf dev` calls the real service.
+			AI: bindings.ai({ dev: { remote: true } }),
 			// Durable Workflow that grades a finished interview and writes the scorecard.
 			SCORECARD_WORKFLOW: bindings.workflow({
 				name: "interview-scorecard",
