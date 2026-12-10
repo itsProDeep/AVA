@@ -1,5 +1,7 @@
 # Ava: AI mock interview coach on Cloudflare
 
+**Live demo:** https://rapid-king-26bf.pradeepkumarsingh564.workers.dev
+
 Ava is an AI interviewer for software engineering interviews. Pick an interview type (DSA, System Design, Low-Level Design or Behavioral) and a level, and Ava runs a realistic mock interview: one question at a time, follow-ups on vague answers, hints instead of solutions. Answer by typing or by voice.
 
 When you end the interview, a durable **Cloudflare Workflow** grades the transcript with **Llama 3.3** and produces a scorecard (score, verdict, strengths, improvements, practice plan). The weak topics it finds are stored in your **Durable Object's memory**, and the next interview is steered toward them.
